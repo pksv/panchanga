@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Panchanga</title>
+<meta name="description" content="Panchanga in English, Kannada, Hindi, Marathi, Telugu, Tamil and Malayalam: tithi, nakshatra, festivals, rahu kala, jataka and jataka matching. Free, no ads, no login.">
+<meta name="theme-color" content="#f7f5f6">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#f7f5f6}#app{position:fixed;inset:0}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;font:600 18px/1.5 system-ui,sans-serif;color:#64575a;background:#f7f5f6;z-index:2;text-align:center;padding:24px}
+#loading img{width:96px}
+@media (prefers-color-scheme:dark){html,body,#loading{background:#131012;color:#b9abaf}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="loading" role="status"><img src="icon.svg" alt=""><div id="msg">Panchanga<br>ಪಂಚಾಂಗ</div></div>
+<noscript>Panchanga needs JavaScript.</noscript>
+<script>
+const say = t => { const m = document.getElementById('msg'); if (m) m.textContent = t };
+// Browsers without WebAssembly GC cannot run the app
+let able = false; try { able = WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0])) } catch (e) {}
+if (!able) say('Please update your browser to use Panchanga.');
+else {
+  const s = document.createElement('script'); s.src = 'panchanga.js';
+  const failed = () => say('Panchanga could not be loaded. Check the connection and reload the page.');
+  s.onerror = failed; addEventListener('unhandledrejection', failed); document.body.append(s);
+}
+// Keep a copy so that it opens without internet
+if ('serviceWorker' in navigator && isSecureContext) addEventListener('panchanga-ready', () => navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => setTimeout(() => {
+  const here = new URL('.', location.href).href;
+  r.active.postMessage([...new Set([here, ...performance.getEntriesByType('resource').map(e => e.name.split('#')[0]).filter(u => u.startsWith(here) && !u.endsWith('sw.js')), here + 'composeResources/com.pksv.app.panchanga.res/files/cities.tsv'])]);
+}, 6000)).catch(() => {}));
+</script>
+</body>
+</html>
