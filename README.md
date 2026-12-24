@@ -7,3 +7,5 @@ Tithi, nakshatra, festivals, timings, jataka and jataka matching, in English, Ka
 This repository holds the built website only.
 
 Credits: Astronomy Engine by Don Cross (MIT), city data from GeoNames (CC BY 4.0), Noto fonts (SIL Open Font License 1.1, https://openfontlicense.org).
+
+Full licence texts: [licences.txt](licences.txt).
