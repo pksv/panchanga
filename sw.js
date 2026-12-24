@@ -1,5 +1,5 @@
 // Keeps the app on the device so that it opens without internet.
-const NAME = 'panchanga-1.8-14'
+const NAME = 'panchanga-1.8.1-15'
 const fixed = u => /\.(wasm|ttf|tsv|png|svg)$/.test(u.pathname)
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('panchanga-') && k !== NAME).map(k => caches.delete(k)))).then(() => clients.claim())))
