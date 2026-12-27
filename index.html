@@ -31,6 +31,9 @@ else {
   const failed = () => say('Panchanga could not be loaded. Check the connection and reload the page.');
   s.onerror = failed; addEventListener('unhandledrejection', failed); document.body.append(s);
 }
+// iPhones lay the keyboard over the page: end the page above it. Not while the page is zoomed in
+const vv = window.visualViewport, fit = () => { const a = document.getElementById('app').style, up = vv.scale < 1.01 && innerHeight - vv.height > 120; a.bottom = up ? 'auto' : ''; a.height = up ? vv.height + 'px' : ''; a.top = up ? vv.offsetTop + 'px' : '' };
+if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit) }
 // Keep a copy so that it opens without internet
 if ('serviceWorker' in navigator && isSecureContext) addEventListener('panchanga-ready', () => navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => setTimeout(() => {
   const here = new URL('.', location.href).href;
